@@ -10,18 +10,12 @@ const { locale, locales, t } = useI18n()
 const site = useSite()
 const page = usePage<KirbyPageData>()
 
-const localeCodes = computed(() =>
-  locales.value.map((i) => (typeof i === 'string' ? i : i.code)),
-)
+const localeCodes = computed(() => locales.value.map((i) => (typeof i === 'string' ? i : i.code)))
 
-const listedChildren = computed(() =>
-  (site.value.children ?? []).filter((i) => i.isListed),
-)
+const listedChildren = computed(() => (site.value.children ?? []).filter((i) => i.isListed))
 
 const translatedUris = computed(() =>
-  Object.fromEntries(
-    Object.entries(page.value.i18nMeta).map(([code, { uri }]) => [code, uri]),
-  ),
+  Object.fromEntries(Object.entries(page.value.i18nMeta).map(([code, { uri }]) => [code, uri])),
 )
 </script>
 

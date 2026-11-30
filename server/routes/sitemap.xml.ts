@@ -14,8 +14,7 @@ interface KirbySitemapItem {
 export default defineEventHandler(async (event) => {
   const { siteUrl } = useRuntimeConfig(event).public
 
-  const data =
-    await $kirby<KirbyApiResponse<KirbySitemapItem[]>>('api/__sitemap__')
+  const data = await $kirby<KirbyApiResponse<KirbySitemapItem[]>>('api/__sitemap__')
 
   if (!data?.result) {
     throw createError({

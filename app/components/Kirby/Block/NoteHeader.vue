@@ -33,11 +33,7 @@ const tags = computed(() => [
       }}
     </time>
 
-    <ul
-      v-if="tags.length"
-      class="unstyled hstack gap-2"
-      :aria-label="t('note.tags')"
-    >
+    <ul v-if="tags.length" class="unstyled hstack gap-2" :aria-label="t('note.tags')">
       <li v-for="tag in tags" :key="tag" class="badge outline">
         {{ tag }}
       </li>

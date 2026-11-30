@@ -38,11 +38,7 @@ const { width } = useElementSize(figure)
     >
       <img
         :src="block.content.location === 'web' ? block.content.src : undefined"
-        :srcset="
-          block.content.location !== 'web'
-            ? block.content.image?.[0]?.srcset
-            : undefined
-        "
+        :srcset="block.content.location !== 'web' ? block.content.image?.[0]?.srcset : undefined"
         :width="block.content.image?.[0]?.width"
         :height="block.content.image?.[0]?.height"
         :sizes="`${width}px`"

@@ -9,10 +9,7 @@ export function getLocalizedPath(
   return withLeadingSlash(joinURL(prefix, slug))
 }
 
-export function getNonLocalizedSlug(
-  param: string | string[],
-  locales: string[] = [],
-) {
+export function getNonLocalizedSlug(param: string | string[], locales: string[] = []) {
   if (Array.isArray(param)) {
     param = param.filter(Boolean)
 

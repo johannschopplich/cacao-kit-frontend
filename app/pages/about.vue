@@ -35,11 +35,7 @@ setPage(page!)
           <div v-html="page.address" />
         </section>
 
-        <section
-          v-if="page?.email || page?.phone"
-          class="column"
-          style="--columns: 4"
-        >
+        <section v-if="page?.email || page?.phone" class="column" style="--columns: 4">
           <template v-if="page.email">
             <h3>{{ t('about.email') }}</h3>
             <p v-html="page.email" />
@@ -50,11 +46,7 @@ setPage(page!)
           </template>
         </section>
 
-        <section
-          v-if="page?.social?.length"
-          class="column"
-          style="--columns: 4"
-        >
+        <section v-if="page?.social?.length" class="column" style="--columns: 4">
           <h3>{{ t('about.onTheWeb') }}</h3>
           <ul>
             <li v-for="(item, index) in page.social" :key="index">

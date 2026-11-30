@@ -12,9 +12,7 @@ export function usePage<T extends Record<string, any> = Record<string, any>>() {
 /**
  * Sets the currently active page and updates the document head.
  */
-export function setPage<T extends KirbySharedPageData & Record<string, any>>(
-  page: T,
-) {
+export function setPage<T extends KirbySharedPageData & Record<string, any>>(page: T) {
   usePage().value = page
 
   // Build the page meta tags.
@@ -22,9 +20,7 @@ export function setPage<T extends KirbySharedPageData & Record<string, any>>(
   const { $i18n: i18n } = useNuxtApp()
   const { defaultLocale } = i18n
   const site = useSite()
-  const title = page.title
-    ? `${page.title} – ${site.value.title}`
-    : site.value.title
+  const title = page.title ? `${page.title} – ${site.value.title}` : site.value.title
   const description = page.description || site.value.description
   const url = joinURL(siteUrl, useRoute().path)
   const image = page?.cover?.url || site.value.cover?.url
@@ -43,9 +39,7 @@ export function setPage<T extends KirbySharedPageData & Record<string, any>>(
 
   // Add primary locale as `x-default` for SEO. Single-language installations
   // report no `i18nMeta` at all, so there may be nothing to point at.
-  const defaultAlternateUrl = alternateUrls.find(
-    (i) => i.hreflang === defaultLocale,
-  )
+  const defaultAlternateUrl = alternateUrls.find((i) => i.hreflang === defaultLocale)
   if (defaultAlternateUrl) {
     alternateUrls.push({ ...defaultAlternateUrl, hreflang: 'x-default' })
   }

@@ -45,16 +45,14 @@ export function useKqlPage<T>(
       key: options.key ?? (() => `page:${language}:${hash(toValue(query))}`),
       // A prerendered page's payload holds the page alone.
       getCachedData: isSiteBundled
-        ? (key, nuxtApp) =>
-            nuxtApp.isHydrating ? nuxtApp.payload.data[key] : undefined
+        ? (key, nuxtApp) => (nuxtApp.isHydrating ? nuxtApp.payload.data[key] : undefined)
         : undefined,
       transform: (response) => {
         if (!isSiteBundled) return response
 
-        const { page, ...siteData } =
-          response.result as unknown as KirbySiteData & {
-            page: T | null
-          }
+        const { page, ...siteData } = response.result as unknown as KirbySiteData & {
+          page: T | null
+        }
         site.value = siteData
         siteLocale.value = language
         return {
