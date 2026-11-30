@@ -2,7 +2,7 @@
   "recommendations": [
     "antfu.x18n",
     "dbaeumer.vscode-eslint",
-    "esbenp.prettier-vscode",
+    "oxc.oxc-vscode",
     "Vue.volar"
   ]
 }

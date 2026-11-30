@@ -26,7 +26,7 @@ If this is your first time building an application with Nuxt and [Kirby](https:/
 - 🧰 [VueUse](https://vueuse.org) pre-wired
 - 🏛 Global [site data](./app/composables/site.ts) similar to Kirby's `$site`
 - 🔎 SSR-generated SEO data
-- 📐 Prettier & ESLint
+- 📐 Oxfmt & ESLint
 - 🔢 Pre-configured [VSCode settings](./.vscode/settings.json)
 
 ## Architecture
