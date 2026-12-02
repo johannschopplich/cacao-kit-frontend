@@ -47,4 +47,9 @@ export default defineNuxtConfig({
       fullInstall: false,
     },
   },
+
+  experimental: {
+    early404: false,
+    staticRoutes: true,
+  },
 })
