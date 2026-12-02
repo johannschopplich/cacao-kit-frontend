@@ -1,4 +1,5 @@
 import type { KirbyApiResponse } from 'kirby-types'
+import { createError, defineEventHandler, useRuntimeConfig } from 'nuxt/server'
 import { SitemapStream, streamToPromise } from 'sitemap'
 import { joinURL, withoutTrailingSlash } from 'ufo'
 
@@ -11,14 +12,14 @@ interface KirbySitemapItem {
   }[]
 }
 
-export default defineEventHandler(async (event) => {
-  const { siteUrl } = useRuntimeConfig(event).public
+export default defineEventHandler(async () => {
+  const { siteUrl } = useRuntimeConfig().public
 
   const data = await $kirby<KirbyApiResponse<KirbySitemapItem[]>>('api/__sitemap__')
 
   if (!data?.result) {
     throw createError({
-      statusCode: 500,
+      status: 500,
       message: 'Could not fetch sitemap data',
     })
   }
