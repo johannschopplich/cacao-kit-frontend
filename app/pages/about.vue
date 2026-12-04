@@ -32,7 +32,7 @@ setPage(page!)
       <div class="grid" style="--gutter: 1.5rem">
         <section v-if="page?.address" class="column" style="--columns: 4">
           <h3>{{ t('about.address') }}</h3>
-          <div v-html="page.address" />
+          <AppRoutedContent :html="page.address" />
         </section>
 
         <section v-if="page?.email || page?.phone" class="column" style="--columns: 4">

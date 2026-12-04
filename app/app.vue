@@ -21,15 +21,12 @@ if (import.meta.server) {
     ],
   })
 }
-
-const main = useTemplateRef('main')
-useInternalLinks(main)
 </script>
 
 <template>
   <AppHeader />
 
-  <main ref="main" id="main">
+  <main id="main">
     <NuxtPage />
   </main>
 
