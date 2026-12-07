@@ -23,7 +23,7 @@ export const siteQuery = {
       select: ['uri', 'title', 'isListed'],
     },
     cover: {
-      query: 'site.cover.toFile?.resize(1200)',
+      query: 'site.cover.toFile?.thumb("cover")',
       select: ['url'],
     },
   },

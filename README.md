@@ -129,7 +129,7 @@ const blockComponents: Record<string, Component> = {
 
 ### Add a KQL Query
 
-Define reusable queries in the `app/queries/` directory:
+Define reusable queries in the `app/queries/` directory. A query names an image size by its preset in the backend's `thumbs.presets`, since KQL refuses ad-hoc sizes:
 
 ```ts
 // app/queries/blog.ts
@@ -146,7 +146,7 @@ export const blogQuery: KirbyQuerySchema = {
         date: true,
         excerpt: 'page.text.excerpt(300)',
         cover: {
-          query: 'page.cover.toFile?.resize(600)',
+          query: 'page.cover.toFile?.thumb("cover")',
           select: ['url', 'alt'],
         },
       },

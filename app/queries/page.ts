@@ -22,7 +22,7 @@ export const sharedQuerySelects = {
   intendedTemplate: true,
   description: true,
   cover: {
-    query: 'page.cover.toFile?.resize(1200)',
+    query: 'page.cover.toFile?.thumb("cover")',
     select: ['url'],
   },
   // Optional: Get title and URI of the current page in all languages.
