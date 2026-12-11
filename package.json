@@ -21,7 +21,7 @@
     "@types/node": "^26.6.6",
     "@vueuse/nuxt": "^15.0.0",
     "eslint": "^10.14.0",
-    "kirby-types": "^1.8.2",
+    "kirby-types": "^2.1.0",
     "nuxt": "^4.7.1",
     "nuxt-kirby": "^5.0.0",
     "ohash": "^2.0.12",
