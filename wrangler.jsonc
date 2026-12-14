@@ -1,0 +1,24 @@
+{
+  "$schema": "https://www.unpkg.com/wrangler/config-schema.json",
+  "name": "cacao-kit",
+  "main": "./.output/server/index.mjs",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat", "no_nodejs_compat_v2"],
+  "workers_dev": false,
+  "routes": [
+    {
+      "pattern": "cacao-kit.byjohann.dev",
+      "custom_domain": true,
+    },
+  ],
+  "assets": {
+    "directory": "./.output/public",
+    "binding": "ASSETS",
+    // Serves the prerendered `en/index.html` at `/en` instead of redirecting to `/en/`.
+    "html_handling": "drop-trailing-slash",
+    "not_found_handling": "none",
+  },
+  "vars": {
+    "NUXT_PUBLIC_SITE_URL": "https://cacao-kit.byjohann.dev",
+  },
+}
