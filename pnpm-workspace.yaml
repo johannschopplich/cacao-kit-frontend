@@ -1,7 +1,7 @@
 minimumReleaseAgeExcludePrune: true
 
 minimumReleaseAgeExclude:
-  - kirby-types@2.1.0
+  - kirby-types@2.1.1
 trustPolicy: no-downgrade
 
 shellEmulator: true
