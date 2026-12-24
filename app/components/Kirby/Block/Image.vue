@@ -70,10 +70,4 @@ const { width } = useElementSize(figure)
 .image-frame[data-contain] img {
   object-fit: contain;
 }
-
-figcaption {
-  margin-block-start: var(--space-2);
-  font-size: var(--text-7);
-  color: var(--muted-foreground);
-}
 </style>
