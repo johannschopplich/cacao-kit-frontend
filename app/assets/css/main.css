@@ -8,6 +8,11 @@ html {
   overflow-y: scroll;
   /* Room for the sticky header above hash targets. */
   scroll-padding-top: 7rem;
+
+  /* Focus inside the sticky header would otherwise scroll the page. */
+  &:has([data-topnav] :focus) {
+    scroll-padding-top: 0;
+  }
 }
 
 /* Keep the footer at the bottom of short pages. */
