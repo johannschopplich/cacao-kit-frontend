@@ -170,7 +170,7 @@ const { data } = await useKql(blogQuery, {
 
 ### Replace the Demo Styling
 
-The demo uses [Oat](https://oat.ink) to style semantic HTML. To use your own styles, remove the Oat stylesheet from the `useHead()` call in [`app/app.vue`](./app/app.vue) and bring your own CSS.
+The demo uses [Oat](https://oat.ink) to style semantic HTML. To use your own styles, remove the `@knadh/oat` package and its import from [`app/app.vue`](./app/app.vue). The components and [`main.css`](./app/assets/css/main.css) read Oat's custom properties, such as `--space-4` and `--foreground`: define them in your CSS or replace the styles that use them.
 
 ## Deployment
 

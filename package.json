@@ -17,6 +17,7 @@
   },
   "devDependencies": {
     "@antfu/eslint-config": "^10.0.0",
+    "@knadh/oat": "^1.1.1",
     "@nuxtjs/i18n": "^10.8.0",
     "@types/node": "^26.6.12",
     "@vueuse/nuxt": "^15.1.0",
