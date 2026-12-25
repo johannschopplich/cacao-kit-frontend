@@ -34,7 +34,7 @@ setPage(page!)
 <template>
   <div>
     <KirbyLayouts v-if="page?.layouts?.length" :layouts="page.layouts" />
-    <KirbyBlocks v-else-if="page?.blocks" :blocks="page.blocks" />
+    <KirbyBlocks v-else-if="page?.blocks" :blocks="page.blocks" is-above-fold />
     <DevOnly>
       <AppDebugHelper :error="fetchError" />
     </DevOnly>

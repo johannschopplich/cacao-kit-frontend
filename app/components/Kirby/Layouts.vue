@@ -15,7 +15,7 @@ function span(width: KirbyLayoutColumnWidth, columns = 12) {
 <template>
   <div>
     <section
-      v-for="layout in layouts"
+      v-for="(layout, layoutIndex) in layouts"
       :id="layout.id"
       :key="layout.id"
       class="margin-xl grid"
@@ -27,7 +27,7 @@ function span(width: KirbyLayoutColumnWidth, columns = 12) {
         class="column"
         :style="`--columns: ${span(column.width)}`"
       >
-        <KirbyBlocks :blocks="column.blocks" />
+        <KirbyBlocks :blocks="column.blocks" :is-above-fold="layoutIndex === 0" />
       </div>
     </section>
   </div>

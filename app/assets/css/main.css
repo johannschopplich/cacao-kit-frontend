@@ -1,4 +1,5 @@
 :root {
+  /* The `sizes` of the image block repeat these two widths. */
   --content-width: 64rem;
   --content-padding: 1.5rem;
 }

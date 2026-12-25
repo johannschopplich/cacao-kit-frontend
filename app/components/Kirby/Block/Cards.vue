@@ -35,6 +35,7 @@ defineProps<{
         sizes="(min-width: 768px) 20rem, 100vw"
         :width="card.image.width"
         :height="card.image.height"
+        loading="lazy"
         :alt="card.image.alt || ''"
       />
       <h3>

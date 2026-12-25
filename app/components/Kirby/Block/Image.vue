@@ -18,14 +18,12 @@ defineProps<{
       crop: 'true' | 'false'
     }
   >
+  isEager?: boolean
 }>()
-
-const figure = useTemplateRef('figure')
-const { width } = useElementSize(figure)
 </script>
 
 <template>
-  <figure ref="figure">
+  <figure>
     <component
       :is="block.content.link ? 'a' : 'div'"
       :href="block.content.link || undefined"
@@ -41,7 +39,8 @@ const { width } = useElementSize(figure)
         :srcset="block.content.location !== 'web' ? block.content.image?.[0]?.srcset : undefined"
         :width="block.content.image?.[0]?.width"
         :height="block.content.image?.[0]?.height"
-        :sizes="`${width}px`"
+        :sizes="block.content.location !== 'web' ? 'auto, min(61rem, 100vw - 3rem)' : undefined"
+        :loading="isEager ? undefined : 'lazy'"
         :alt="block.content.alt || block.content.image?.[0]?.alt || ''"
       />
     </component>

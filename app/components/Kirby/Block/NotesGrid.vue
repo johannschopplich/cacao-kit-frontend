@@ -36,6 +36,7 @@ const { locale } = useI18n()
             :width="note.cover.width"
             :height="note.cover.height"
             :src="note.cover.url"
+            loading="lazy"
             :alt="note.cover.alt || ''"
           />
         </figure>
