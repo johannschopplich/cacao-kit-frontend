@@ -24,6 +24,8 @@ if (import.meta.server) {
 </script>
 
 <template>
+  <NuxtRouteAnnouncer />
+
   <AppHeader />
 
   <main id="main">
