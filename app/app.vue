@@ -3,11 +3,14 @@ import '~/assets/css/main.css'
 
 const { locale } = useI18n()
 
+useHead({
+  htmlAttrs: {
+    lang: locale,
+  },
+})
+
 if (import.meta.server) {
   useHead({
-    htmlAttrs: {
-      lang: locale.value,
-    },
     link: [
       {
         rel: 'icon',
