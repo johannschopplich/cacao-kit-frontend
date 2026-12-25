@@ -23,6 +23,7 @@ setPage(page!)
       <AppDebugHelper :error="error" />
     </DevOnly>
 
+    <h1 class="visually-hidden">{{ page?.title }}</h1>
     <KirbyLayouts v-if="page?.layouts?.length" :layouts="page.layouts" />
 
     <br />

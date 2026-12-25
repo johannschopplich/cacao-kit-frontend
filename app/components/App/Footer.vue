@@ -25,7 +25,7 @@ const translatedUris = computed(() =>
 
     <div class="grid">
       <div class="column" style="--columns: 2">
-        <h5>{{ t('languages') }}</h5>
+        <h2>{{ t('languages') }}</h2>
         <ul class="unstyled">
           <li v-for="code in localeCodes" :key="code">
             <component
@@ -44,7 +44,7 @@ const translatedUris = computed(() =>
       </div>
 
       <div class="column" style="--columns: 4">
-        <h5>{{ t('footer.listedPages') }}</h5>
+        <h2>{{ t('footer.listedPages') }}</h2>
         <ul class="unstyled">
           <li v-for="item in listedChildren" :key="item.uri">
             <NuxtLink :to="`/${locale}/${item.uri}`">{{ item.title }}</NuxtLink>
@@ -53,7 +53,7 @@ const translatedUris = computed(() =>
       </div>
 
       <div class="column" style="--columns: 6">
-        <h5>{{ t('footer.builtWith.title') }}</h5>
+        <h2>{{ t('footer.builtWith.title') }}</h2>
         <p v-html="t('footer.builtWith.text')" />
       </div>
 
@@ -71,7 +71,8 @@ const translatedUris = computed(() =>
   color: var(--muted-foreground);
 }
 
-h5 {
+h2 {
+  font-size: var(--text-5);
   margin-block-end: var(--space-3);
   color: var(--foreground);
 }

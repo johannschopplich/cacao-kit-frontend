@@ -12,8 +12,15 @@ const props = defineProps<{
 </script>
 
 <template>
-  <h2>
+  <h1>
     {{ props.block.content.text }}
-  </h2>
+  </h1>
   <hr />
 </template>
+
+<style scoped>
+h1 {
+  font-size: var(--text-2);
+  margin-block-end: var(--space-5);
+}
+</style>

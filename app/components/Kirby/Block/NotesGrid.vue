@@ -41,7 +41,7 @@ const { locale } = useI18n()
           />
         </figure>
 
-        <h4>{{ note.title }}</h4>
+        <h3>{{ note.title }}</h3>
       </NuxtLink>
       <time v-if="note.date" :datetime="note.date">
         {{ formatDate(note.date, locale) }}
@@ -64,11 +64,12 @@ img {
   object-fit: cover;
 }
 
-h4 {
+h3 {
+  font-size: var(--text-4);
   margin-block: var(--space-3) var(--space-1);
 }
 
-a:hover h4 {
+a:hover h3 {
   text-decoration: underline;
 }
 
